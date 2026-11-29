@@ -167,6 +167,10 @@ The full guide is in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). The short version
 3. On Vercel, import the repository with `client` as the root directory. `client/vercel.json` handles the Vite build and the single page app rewrite.
 4. Set `CLIENT_URL` on Render to the exact Vercel origin, and `VITE_API_URL` on Vercel to the exact Render origin.
 
+## Known limitations
+
+Study days follow UTC, so between midnight and 5 am Pakistan time a day can still show as the previous day.
+
 ## Tests
 
 ```
