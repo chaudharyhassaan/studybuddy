@@ -107,7 +107,7 @@ export default function Landing() {
                   Example plan
                 </p>
                 <p className="text-xs text-ink-muted">
-                  Biology, {plural(topicCount, 'topic')}
+                  {examplePlan.subject}, {plural(topicCount, 'topic')}
                 </p>
               </div>
               <DashboardPreview plan={examplePlan} />
@@ -210,7 +210,7 @@ export default function Landing() {
                     Example
                   </p>
                 </div>
-                <p className="mt-3 text-xs text-ink-muted">Biology, {exampleQuiz.topic}</p>
+                <p className="mt-3 text-xs text-ink-muted">{examplePlan.subject}, {exampleQuiz.topic}</p>
                 <div className="mt-4">
                   <QuizPlayer questions={exampleQuiz.questions} autoFocus={false} />
                 </div>
@@ -223,7 +223,7 @@ export default function Landing() {
                     Example
                   </p>
                 </div>
-                <p className="mt-3 text-xs text-ink-muted">Biology, {exampleFlashcards.topic}</p>
+                <p className="mt-3 text-xs text-ink-muted">{examplePlan.subject}, {exampleFlashcards.topic}</p>
                 <div className="mt-4">
                   <FlashcardViewer cards={exampleFlashcards.cards} />
                 </div>

@@ -11,7 +11,7 @@ import { secondaryButtonClass } from '../components/PrimaryButton';
 const navItems = [
   { to: '/dashboard', label: 'Dashboard', icon: SquaresFour },
   { to: '/plans/new', label: 'Create Plan', icon: PlusSquare },
-  { to: '/documents/summarize', label: 'Summarize Document', icon: FileText },
+  { to: '/documents/summarize', label: 'Summarise Document', icon: FileText },
   { to: '/settings', label: 'Settings', icon: GearSix },
 ];
 
@@ -32,7 +32,7 @@ function headerTitle(pathname) {
   }
 
   if (pathname === '/documents/summarize') {
-    return 'Summarize Document';
+    return 'Summarise Document';
   }
 
   if (pathname.startsWith('/plans/')) {

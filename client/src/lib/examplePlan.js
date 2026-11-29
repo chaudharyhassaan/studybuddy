@@ -5,7 +5,7 @@ function isoFromToday(offset) {
 }
 
 export const examplePlan = {
-  subject: 'Biology',
+  subject: 'FSc Biology',
   examDate: isoFromToday(12),
   tasks: [
     {

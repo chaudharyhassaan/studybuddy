@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, getErrorMessage } from '../lib/api';
-import { daysUntil, tomorrowIso } from '../lib/plans';
+import { daysUntil, formatDate, tomorrowIso } from '../lib/plans';
 import {
   validateExamDate,
   validateHoursPerDay,
@@ -260,7 +260,7 @@ export default function CreatePlan() {
                 onBlur={handleFieldBlur}
                 error={activeErrors.subject}
                 helper="Keep it short, for example Biology or Algebra II."
-                placeholder="Biology"
+                placeholder="For example, FSc Physics"
                 required
               />
             </FormSection>
@@ -284,7 +284,7 @@ export default function CreatePlan() {
                     setTopicError('');
                   }}
                   onKeyDown={handleTopicKeyDown}
-                  placeholder="Cell structure"
+                  placeholder="For example, electric fields"
                   aria-invalid={topicError || activeErrors.topics ? 'true' : undefined}
                   aria-describedby={
                     topicError
@@ -354,7 +354,7 @@ export default function CreatePlan() {
                 onChange={handleExamDateChange}
                 onBlur={handleFieldBlur}
                 error={activeErrors.examDate}
-                helper="The schedule runs from today to the day before."
+                helper={examDate ? `Exam on ${formatDate(examDate)}. The schedule ends the day before.` : 'The schedule runs from today to the day before.'}
                 min={tomorrowIso()}
                 required
               />

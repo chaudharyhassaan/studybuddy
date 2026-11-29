@@ -260,7 +260,7 @@ export default function PlanDetail() {
           <p className="eyebrow">Plan</p>
           <h1 className="mt-3 font-display text-title font-semibold text-ink">{plan.subject}</h1>
           <p className="mt-2 text-sm text-ink-muted">
-            {countdownLabel(plan.examDate)}, {formatDate(plan.examDate, { year: true })}
+            {countdownLabel(plan.examDate)}, {formatDate(plan.examDate)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             {plural(plan.topics.length, 'topic')}, {plural(plan.hoursPerDay, 'hour')} per day
@@ -491,7 +491,7 @@ export default function PlanDetail() {
             </p>
             <p className="mt-2 text-xs text-ink-muted">
               {plan.examDate
-                ? `Exam on ${formatDate(plan.examDate, { year: true })}`
+                ? `Exam on ${formatDate(plan.examDate)}`
                 : 'No exam date set'}
             </p>
           </div>

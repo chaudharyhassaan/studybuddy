@@ -135,7 +135,7 @@ All routes are under `/api`. Routes marked Auth need an `Authorization: Bearer <
 | GET | `/api/ai/quiz` | List saved quizzes for a plan | Yes |
 | POST | `/api/ai/flashcards` | Generate a flashcard deck for a plan topic | Yes |
 | GET | `/api/ai/flashcards` | List saved decks for a plan | Yes |
-| POST | `/api/documents/summarize` | Summarize one uploaded document | Yes |
+| POST | `/api/documents/summarize` | Summarise one uploaded document | Yes |
 
 Errors return a JSON body with an `error.message` string. Auth, plan and AI routes have stricter rate limits than the general API. Changing a name and deleting an account both require the current password. Deleting an account also requires the typed word `DELETE`, and removes the user's plans, tasks, quizzes and flashcards before the user record.
 
@@ -143,7 +143,7 @@ Errors return a JSON body with an `error.message` string. Auth, plan and AI rout
 
 Groq powers schedule, quiz and flashcard generation. The API sends the generation request to Groq first. If Groq is rate limited, returns a service error or times out, the request is retried once, then sent to Google Gemini as the backup provider, but only when `GEMINI_API_KEY` is set.
 
-Document summaries use the same provider order for text. Images and scanned PDFs without a text layer go to Gemini directly, because those files need a multimodal model. When `GEMINI_API_KEY` is not set, the page says that images and scanned PDFs cannot be summarized right now.
+Document summaries use the same provider order for text. Images and scanned PDFs without a text layer go to Gemini directly, because those files need a multimodal model. When `GEMINI_API_KEY` is not set, the page says that images and scanned PDFs cannot be summarised right now.
 
 `AI_PROVIDER` chooses the main provider, `groq` by default. `GROQ_MODEL` defaults to `openai/gpt-oss-120b`. Setting `AI_PROVIDER=gemini` swaps the order. Only the key of the provider in use is required, and the server refuses to start when none is configured.
 
