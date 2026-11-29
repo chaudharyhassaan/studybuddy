@@ -26,25 +26,26 @@ Put this in `client/src/index.css`.
   --radius-*: initial;
   --container-*: initial;
 
-  /* Paper, ink and clay */
-  --color-paper: #f4f0e6;
-  --color-surface: #faf7ef;
-  --color-sunken: #eae4d6;
-  --color-sunken-deep: #e0d7c4;
-  --color-border: #d7cfbe;
-  --color-border-strong: #8b8371;
-  --color-ink: #23261f;
-  --color-ink-muted: #5e6458;
-  --color-accent: #8f4529;
-  --color-accent-hover: #7a3920;
-  --color-accent-pressed: #6b3119;
-  --color-accent-soft: #f1e3d5;
-  --color-accent-wash: #f7ede3;
-  --color-on-accent: #fbf8f0;
-  --color-success: #2f6b45;
-  --color-warning: #8a5b12;
-  --color-error: #a63a2d;
-  --color-error-hover: #8a2f24;
+  /* Night study: neutral actions and a lamp-lit focus outline */
+  --color-paper: #111818;
+  --color-surface: #1d2525;
+  --color-sunken: #293232;
+  --color-sunken-deep: #2c3535;
+  --color-border: #768080;
+  --color-border-strong: #899292;
+  --color-ink: #d8e3dd;
+  --color-ink-muted: #aab7b2;
+  --color-focus: #b99877;
+  --color-accent: #d8e3dd;
+  --color-accent-hover: #edf2ef;
+  --color-accent-pressed: #bcc9c2;
+  --color-accent-soft: #2c3535;
+  --color-accent-wash: #1d2525;
+  --color-on-accent: #111818;
+  --color-success: #a7c4ac;
+  --color-warning: #d7c499;
+  --color-error: #e1aaa8;
+  --color-error-hover: #efc2c0;
 
   /* Type */
   --font-display: "Fraunces", Georgia, "Times New Roman", serif;
@@ -177,7 +178,7 @@ Put this in `client/src/index.css`.
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
   }
 
   body {
@@ -207,12 +208,12 @@ Put this in `client/src/index.css`.
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 
   dialog::backdrop {
-    background-color: rgb(35 38 31 / 0.4);
+    background-color: rgb(0 0 0 / 0.65);
   }
 }
 
@@ -329,24 +330,25 @@ module.exports = {
       transparent: 'transparent',
       current: 'currentColor',
       inherit: 'inherit',
-      paper: '#F4F0E6',
-      surface: '#FAF7EF',
-      sunken: '#EAE4D6',
-      'sunken-deep': '#E0D7C4',
-      border: '#D7CFBE',
-      'border-strong': '#8B8371',
-      ink: '#23261F',
-      'ink-muted': '#5E6458',
-      accent: '#8F4529',
-      'accent-hover': '#7A3920',
-      'accent-pressed': '#6B3119',
-      'accent-soft': '#F1E3D5',
-      'accent-wash': '#F7EDE3',
-      'on-accent': '#FBF8F0',
-      success: '#2F6B45',
-      warning: '#8A5B12',
-      error: '#A63A2D',
-      'error-hover': '#8A2F24',
+      focus: '#b99877',
+      paper: '#111818',
+      surface: '#1d2525',
+      sunken: '#293232',
+      'sunken-deep': '#2c3535',
+      border: '#768080',
+      'border-strong': '#899292',
+      ink: '#d8e3dd',
+      'ink-muted': '#aab7b2',
+      accent: '#d8e3dd',
+      'accent-hover': '#edf2ef',
+      'accent-pressed': '#bcc9c2',
+      'accent-soft': '#2c3535',
+      'accent-wash': '#1d2525',
+      'on-accent': '#111818',
+      success: '#a7c4ac',
+      warning: '#d7c499',
+      error: '#e1aaa8',
+      'error-hover': '#efc2c0',
     },
     borderColor: ({ theme }) => ({
       DEFAULT: theme('colors.border'),
@@ -502,7 +504,7 @@ Page heading:
 Primary button:
 
 ```html
-<button class="pressable inline-flex h-10 select-none items-center justify-center rounded-sm border border-accent bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover active:bg-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:border-border disabled:bg-sunken disabled:text-ink-muted">
+<button class="pressable inline-flex h-10 select-none items-center justify-center rounded-sm border border-accent bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover active:bg-accent-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:border-border disabled:bg-sunken disabled:text-ink-muted">
   Create plan
 </button>
 ```
@@ -510,7 +512,7 @@ Primary button:
 Secondary button:
 
 ```html
-<button class="pressable inline-flex h-10 select-none items-center justify-center rounded-sm border border-border-strong bg-surface px-4 text-sm font-semibold text-ink hover:bg-sunken active:bg-sunken-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+<button class="pressable inline-flex h-10 select-none items-center justify-center rounded-sm border border-border-strong bg-surface px-4 text-sm font-semibold text-ink hover:bg-sunken active:bg-sunken-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus">
   Edit plan
 </button>
 ```
@@ -522,7 +524,7 @@ Text input:
   <span class="mb-2 block text-xs font-semibold text-ink">Subject</span>
   <input
     type="text"
-    class="block h-10 w-full rounded-sm border border-border-strong bg-surface px-3 text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:bg-sunken disabled:text-ink-muted"
+    class="block h-10 w-full rounded-sm border border-border-strong bg-surface px-3 text-base text-ink placeholder:text-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:bg-sunken disabled:text-ink-muted"
     placeholder="Biology"
   />
   <span class="mt-2 block text-2xs text-ink-muted">Use the subject name from your exam timetable.</span>
@@ -571,13 +573,13 @@ Underline tabs:
 ```html
 <div class="flex gap-6 border-b border-border">
   <button
-    class="h-11 border-b-2 border-accent text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    class="h-11 border-b-2 border-accent text-sm font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     aria-selected="true"
   >
     Schedule
   </button>
   <button
-    class="h-11 border-b-2 border-transparent text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+    class="h-11 border-b-2 border-transparent text-sm font-semibold text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
     aria-selected="false"
   >
     Quizzes
@@ -598,7 +600,7 @@ Skeleton:
 Quiz option:
 
 ```html
-<label class="block cursor-pointer rounded-sm border border-border-strong bg-surface px-4 py-4 text-base text-ink transition-colors duration-150 hover:bg-sunken has-[:checked]:border-accent has-[:checked]:bg-accent-soft focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent">
+<label class="block cursor-pointer rounded-sm border border-border-strong bg-surface px-4 py-4 text-base text-ink transition-colors duration-150 hover:bg-sunken has-[:checked]:border-accent has-[:checked]:bg-accent-soft focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
   <input type="radio" name="answer" class="sr-only" />
   Option text
 </label>
@@ -622,5 +624,5 @@ Inline alert:
 - The only scale is the 0.985 press on `.pressable`. Do not add `active:scale-*` by hand.
 - No scroll-driven animation, parallax or looping motion other than the skeleton pulse.
 - Use `.page-enter`, `.stagger-list`, `.enter-panel` and `dialog[open]` instead of new keyframes, and always keep the reduced-motion overrides.
-- One accent primary action per view.
+- One primary action per view.
 - Use Phosphor icons only, at 16px or 18px, and only when a text label is not enough.

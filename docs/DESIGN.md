@@ -1,7 +1,7 @@
 # StudyBuddy Design System
 
 Status: draft 2, updated for the shipped tokens, brand mark and motion.
-Scope: light theme only, web, students aged 13 and up.
+Scope: dark theme, web, students aged 13 and up.
 Related: `AGENTS.md` (rules), `docs/tailwind-tokens.md` (tokens to paste into the client).
 
 ## Localisation (Pakistan)
@@ -14,101 +14,35 @@ Related: `AGENTS.md` (rules), `docs/tailwind-tokens.md` (tokens to paste into th
 
 ## 1. Design direction
 
-### Paper and ink
+### Night study
 
-StudyBuddy should feel like a clear desk the night before an exam. Paper-toned surfaces, dark ink, one clay accent, thin rules instead of shadows, and type that carries the hierarchy.
+The photograph sets the palette. Doorway shadows supply the page background, reflected light supplies the text, and the desk lamp supplies the keyboard focus colour. Buttons, navigation, charts and links use neutral tones. Written messages identify success, warnings and errors.
 
-Mood: calm, prepared, plainspoken.
-Personality: the organized classmate who already made a plan and is willing to share it. Direct, steady, quietly encouraging. Never a mascot, never a hype coach, never a productivity influencer.
+## 2. Colour
 
-Visual principles:
-
-- Flat surfaces with hairline borders and five tonal layers (paper, surface, sunken, sunken-deep, accent-wash).
-- Fraunces for display and headings, Source Sans 3 for everything else.
-- One clay accent used for action and selection only.
-- Generous spacing and short line lengths. The screen should feel unhurried.
-- Real product UI shown as the main visual. No illustration style, no generated art.
-- Status colors carry meaning, never decoration.
-- Motion is rare and purposeful: one short entrance per view, a capped list stagger, a panel for the mobile menu, a dialog entrance, and a press-only scale. Nothing on hover, nothing tied to scroll.
-
-The skill's flat design direction fits: no shadows, typography-led hierarchy, color-only hover states, fast loading. Its suggested teal palette, pure white cards and Lucide icons conflict with `AGENTS.md`, so they are rejected. The palette below is a warm paper and clay system adapted to those rules.
-
-Light theme only. No dark mode in this project.
-
-## 2. Color
-
-All values are exact. No pure white and no pure black appear anywhere.
-
-| Token | Hex | Role |
+| Token | Value | Role |
 | --- | --- | --- |
-| `paper` | `#F4F0E6` | Page background |
-| `surface` | `#FAF7EF` | Cards, panels, sidebar, product preview frames |
-| `sunken` | `#EAE4D6` | Recessed layers, selected navigation, stat strips, skeleton base |
-| `sunken-deep` | `#E0D7C4` | Pressed state for quiet and secondary controls |
-| `border` | `#D7CFBE` | Hairline dividers and card edges |
-| `border-strong` | `#8B8371` | Input borders, interactive control boundaries |
-| `ink` | `#23261F` | Primary text |
-| `ink-muted` | `#5E6458` | Secondary text, metadata, placeholders |
-| `accent` | `#8F4529` | Primary buttons, links, active tab, focus outline |
-| `accent-hover` | `#7A3920` | Hover for accent buttons and accent text |
-| `accent-pressed` | `#6B3119` | Pressed primary button |
-| `accent-soft` | `#F1E3D5` | Selected row, quiet accent block |
-| `accent-wash` | `#F7EDE3` | Quiet accent surface: selected nav, countdown, streak, correct option |
-| `on-accent` | `#FBF8F0` | Text and icons on accent fills |
-| `success` | `#2F6B45` | Completed, correct, on track |
-| `warning` | `#8A5B12` | Due soon, attention |
-| `error` | `#A63A2D` | Incorrect, destructive, validation |
-| `error-hover` | `#8A2F24` | Hover for solid destructive buttons |
+| `paper` | `#111818` | Background |
+| `surface` | `#1d2525` | Raised surface |
+| `sunken` | `#293232` | Recessed content on the page |
+| `sunken-deep` | `#2c3535` | Pressed surface |
+| `border` | `#768080` | Hairline borders |
+| `border-strong` | `#899292` | Control boundaries |
+| `ink` | `#d8e3dd` | Primary text |
+| `ink-muted` | `#aab7b2` | Secondary text |
+| `focus` | `#b99877` | Lamp-lit keyboard focus outline |
+| `accent` | `#d8e3dd` | Neutral action |
+| `accent-hover` | `#edf2ef` | Hovered action |
+| `accent-pressed` | `#bcc9c2` | Pressed action |
+| `accent-soft` | `#2c3535` | Selection |
+| `accent-wash` | `#1d2525` | Quiet selection |
+| `on-accent` | `#111818` | Text on filled actions |
+| `success` | `#a7c4ac` | Completed or correct |
+| `warning` | `#d7c499` | Due today or attention |
+| `error` | `#e1aaa8` | Validation or destructive action |
+| `error-hover` | `#efc2c0` | Hovered destructive action |
 
-Usage balance: roughly 70 percent paper, 20 percent surface and sunken, 7 percent ink, 3 percent accent. Status colors appear only when the state applies.
-
-Rules:
-
-- Accent fills are limited to primary buttons, selected options, small state marks and the active tab rule. Never a full section background.
-- `accent-soft` is a quiet selected state. `accent-wash` is the larger quiet accent surface for the streak stat, countdown card, selected navigation and a correct quiz option. Both stay secondary to the paper and surface layers.
-- `sunken-deep` is a pressed state for secondary and quiet controls. It is not a text surface: `ink-muted` on it is 4.27:1, below AA for normal text.
-- No gradients, no color mixing, no opacity tricks for color variants. Use the tokens.
-- `border` is decorative separation. Never use it as the only boundary of a form control. Inputs use `border-strong`.
-- `border` against `sunken-deep` is 1.08:1, so do not draw hairlines between those two tones.
-
-### Contrast check (WCAG AA)
-
-Measured with the standard relative luminance formula. Normal text needs 4.5:1, large text 3:1, interface boundaries and focus indicators 3:1.
-
-| Pair | Ratio | Requirement | Result |
-| --- | --- | --- | --- |
-| `ink` on `paper` | 13.48:1 | 4.5:1 | Pass |
-| `ink` on `surface` | 14.33:1 | 4.5:1 | Pass |
-| `ink` on `sunken` | 12.11:1 | 4.5:1 | Pass |
-| `ink-muted` on `paper` | 5.36:1 | 4.5:1 | Pass |
-| `ink-muted` on `surface` | 5.70:1 | 4.5:1 | Pass |
-| `ink-muted` on `sunken` | 4.82:1 | 4.5:1 | Pass |
-| `accent` on `paper` | 6.05:1 | 4.5:1 | Pass |
-| `accent` on `surface` | 6.43:1 | 4.5:1 | Pass |
-| `accent` on `accent-soft` | 5.47:1 | 4.5:1 | Pass |
-| `on-accent` on `accent` | 6.49:1 | 4.5:1 | Pass |
-| `on-accent` on `accent-hover` | 8.13:1 | 4.5:1 | Pass |
-| `on-accent` on `accent-pressed` | 9.52:1 | 4.5:1 | Pass |
-| `success` on `paper` | 5.58:1 | 4.5:1 | Pass |
-| `success` on `surface` | 5.93:1 | 4.5:1 | Pass |
-| `warning` on `paper` | 5.15:1 | 4.5:1 | Pass |
-| `warning` on `surface` | 5.47:1 | 4.5:1 | Pass |
-| `error` on `paper` | 5.65:1 | 4.5:1 | Pass |
-| `error` on `surface` | 6.01:1 | 4.5:1 | Pass |
-| `on-accent` on `error` | 6.06:1 | 4.5:1 | Pass |
-| `on-accent` on `error-hover` | 7.87:1 | 4.5:1 | Pass |
-| `border-strong` on `paper` | 3.31:1 | 3:1 | Pass, non-text |
-| `border-strong` on `surface` | 3.51:1 | 3:1 | Pass, non-text |
-| `accent` on `paper` | 6.05:1 | 3:1 | Pass, focus indicator |
-| `ink` on `accent-wash` | 13.28:1 | 4.5:1 | Pass |
-| `ink-muted` on `accent-wash` | 5.28:1 | 4.5:1 | Pass |
-| `accent` on `accent-wash` | 5.96:1 | 4.5:1 | Pass |
-| `ink` on `sunken-deep` | 10.73:1 | 4.5:1 | Pass |
-| `ink-muted` on `sunken-deep` | 4.27:1 | 4.5:1 | Fail, no muted text on this tone |
-
-The hairline `border` at 1.36:1 against `paper` is a decorative separator only. It is never the sole indicator of a control or a state.
-
-Status text also passes on `sunken`: `success` 5.01:1, `warning` 4.62:1, `error` 5.07:1, `accent` 5.43:1. `ink-muted` on `accent-soft` is 4.85:1. On `accent-wash`, status text passes as well: `success` 5.49:1, `warning` 5.07:1, `error` 5.57:1.
+The legacy `accent` utilities identify neutral actions. Only `focus` carries the photographic accent.
 
 ## 3. Typography
 
@@ -146,7 +80,7 @@ Do not use 300 weights. Do not use Fraunces below 20px. Do not set all caps beyo
 | `text-2xs` | 12px / 0.75rem | 1.4 | 0.06em | 600 | Badges, compact labels |
 | `text-label` | 11px / 0.6875rem | 1.2 | 0.14em | 600 | Uppercase eyebrow labels |
 
-The three largest steps are fluid so the same tokens hold at 360px and 1440px without breakpoint-specific sizes. The `.eyebrow` class packages the `text-label` style with a 24px clay rule before the label; use it for section markers instead of hand-building uppercase text.
+The three largest steps are fluid so the same tokens hold at 360px and 1440px without breakpoint-specific sizes. The `.eyebrow` class packages the `text-label` style with a 24px neutral rule before the label; use it for section markers instead of hand-building uppercase text.
 
 Rules:
 
@@ -198,7 +132,7 @@ Breakpoints: 360px, 768px, 1024px, 1280px, 1440px. Page gutters: 16px, 24px, 40p
 - Hairline: 1px `border`, for card edges, section dividers, table row dividers.
 - Strong: 1px `border-strong`, for input, select, textarea, checkbox and secondary button boundaries.
 - Accent edge: a 2px left or top border in `accent` marks the current navigation item and the countdown, summary and flashcard panels. No thick frames, no coloured outlines around whole sections.
-- Focus: 2px `accent` outline with 2px offset. Never a shadow ring.
+- Focus: 2px `focus` outline with 2px offset. Never a shadow ring.
 - Hover: colour change only. No lift, scale, glow, translate or border thickness change.
 - Press: `.pressable` controls scale to 0.985 for the duration of the press, then return. This is the only scale in the system and it never runs on hover.
 
@@ -245,7 +179,7 @@ Button loading state: keep the same width, disable the button, change the label 
 
 Structure: visible label above the field, 13px semibold `ink`; optional helper at 12px `ink-muted`; field; error message at 13px `error` below the field with an 8px gap.
 
-Text input and select: height 40px, 1px `border-strong`, 4px radius, `surface` background, 16px `ink` text, 12px horizontal padding, placeholder `ink-muted`. Use 44px height on screens below 768px. Focus adds a 2px `accent` outline with 2px offset. Error uses an `error` border plus the written error message, so color is not the only signal. Disabled uses `sunken` background, `ink-muted` text and `border` edge.
+Text input and select: height 40px, 1px `border-strong`, 4px radius, `surface` background, 16px `ink` text, 12px horizontal padding, placeholder `ink-muted`. Use 44px height on screens below 768px. Focus adds a 2px `focus` outline with 2px offset. Error uses an `error` border plus the written error message, so color is not the only signal. Disabled uses `sunken` background, `ink-muted` text and `border` edge.
 
 Textarea: same shell, minimum three rows, vertical padding 12px, resize vertical only.
 
@@ -309,7 +243,7 @@ Footer: present on every screen. `border` top edge, 32px vertical padding, three
 
 ### Dialogs and feedback
 
-Confirmation dialog: overlay in `rgba(35, 38, 31, 0.4)` with no blur. Panel is `surface`, 1px `border`, 6px radius, 24px padding, 480px maximum width. Focus is trapped, Escape closes, focus returns to the trigger. Buttons: quiet cancel and one destructive confirm. No shadow.
+Confirmation dialog: overlay in `rgb(0 0 0 / 0.65)` with no blur. Panel is `surface`, 1px `border`, 6px radius, 24px padding, 480px maximum width. Focus is trapped, Escape closes, focus returns to the trigger. Buttons: quiet cancel and one destructive confirm. No shadow.
 
 Inline alerts: `sunken` background, 1px `border`, 6px radius, 16px padding, a 2px left border in `success`, `warning` or `error`, and written text in the matching color. No icons required.
 

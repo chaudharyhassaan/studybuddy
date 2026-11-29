@@ -108,7 +108,7 @@ export default function AppLayout() {
                 aria-expanded={menuOpen}
                 aria-controls="mobile-nav"
                 onClick={() => setMenuOpen((open) => !open)}
-                className="pressable inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border-strong bg-surface text-ink hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+                className="pressable inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border-strong bg-surface text-ink hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:hidden"
               >
                 <List size={20} aria-hidden="true" />
               </button>

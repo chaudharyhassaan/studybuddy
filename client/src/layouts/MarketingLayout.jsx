@@ -7,7 +7,7 @@ import PageTransition from '../components/PageTransition';
 import Wordmark from '../components/Wordmark';
 
 const navLinkClass =
-  'inline-flex h-11 items-center text-sm text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  'inline-flex h-11 items-center text-sm text-ink-muted transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 export default function MarketingLayout() {
   const { user } = useAuth();
@@ -36,7 +36,7 @@ export default function MarketingLayout() {
             aria-expanded={menuOpen}
             aria-controls="marketing-nav"
             onClick={() => setMenuOpen((open) => !open)}
-            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border-strong bg-surface text-ink hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+            className="pressable inline-flex h-11 w-11 items-center justify-center rounded-sm border border-border-strong bg-surface text-ink hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:hidden"
           >
             <List size={20} aria-hidden="true" />
           </button>

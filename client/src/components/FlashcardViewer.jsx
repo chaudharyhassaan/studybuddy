@@ -57,7 +57,7 @@ export default function FlashcardViewer({ cards }) {
             type="button"
             aria-pressed={isKnown}
             onClick={toggleKnown}
-            className={`pressable inline-flex h-11 items-center justify-center rounded-sm border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:h-10 ${
+            className={`pressable inline-flex h-11 items-center justify-center rounded-sm border px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:h-10 ${
               isKnown
                 ? 'border-success bg-accent-wash text-success'
                 : 'border-border-strong bg-surface text-ink hover:bg-sunken'

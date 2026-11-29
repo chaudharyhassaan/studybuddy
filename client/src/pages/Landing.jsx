@@ -49,14 +49,14 @@ export default function Landing() {
   return (
     <div>
       <section aria-labelledby="hero-heading" className="border-b border-border">
-        <div className="relative isolate flex h-svh min-h-[34rem] items-end">
+        <div className="relative isolate flex h-[calc(100svh-67px)] min-h-[34rem] items-end">
           <HeroPhoto />
           <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent,rgb(0_0_0/70%))]" />
           <div className="relative w-full px-4 pb-8 md:px-12 md:pb-12">
             <p className="text-xs font-semibold">Study schedule</p>
             <h1
               id="hero-heading"
-              className="mt-5 font-display text-display font-semibold text-ink"
+              className="mt-3 max-w-[19ch] font-display text-display font-semibold text-ink"
             >
               Know what to study <span className="italic text-accent">each day</span> until the
               exam.
@@ -71,7 +71,7 @@ export default function Landing() {
           <div className="min-w-0 lg:col-span-6 lg:pr-4">
             <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Link to={planHref} className={primaryButtonClass}>
-                Create your plan
+                Start planning, free
               </Link>
               <a href="#how-it-works" className={`${textLinkClass} text-sm font-semibold`}>
                 See how it works
@@ -244,7 +244,7 @@ export default function Landing() {
             </p>
           </div>
           <Link to={planHref} className={`${primaryButtonClass} shrink-0`}>
-            Create your plan
+            Start planning, free
           </Link>
         </div>
       </section>

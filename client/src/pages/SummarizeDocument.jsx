@@ -31,7 +31,7 @@ const PROMPT_SUGGESTIONS = [
 ];
 
 const inputClass =
-  'block w-full min-w-0 rounded-sm border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:border-border disabled:bg-sunken disabled:text-ink-muted';
+  'block w-full min-w-0 rounded-sm border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:border-border disabled:bg-sunken disabled:text-ink-muted';
 
 const dropZoneClass =
   'rounded-md border border-dashed px-5 py-8 text-center transition-colors duration-150';
@@ -300,7 +300,7 @@ export default function SummarizeDocument() {
                   key={suggestion}
                   type="button"
                   onClick={() => applySuggestion(suggestion)}
-                  className="pressable inline-flex h-10 items-center rounded-sm border border-border-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="pressable inline-flex h-10 items-center rounded-sm border border-border-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   {suggestion}
                 </button>
