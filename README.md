@@ -4,6 +4,8 @@ StudyBuddy turns a subject, its topics, an exam date and a daily study budget in
 
 ![StudyBuddy landing page](docs/screenshot.png)
 
+Photo credit: Kulik Stepan, [Student doing homework at table at night](https://www.pexels.com/photo/student-doing-homework-at-table-at-night-4384147/), [Pexels License](https://www.pexels.com/license/).
+
 ## The problem it solves
 
 Most students know what the exam covers. What they struggle with is deciding what to study today, in what order, and how much. Notes and topic lists do not turn themselves into a schedule, so revision starts late or drifts between subjects.
