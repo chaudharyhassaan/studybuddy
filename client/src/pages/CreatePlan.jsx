@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api, getErrorMessage } from '../lib/api';
-import { daysUntil, tomorrowIso } from '../lib/plans';
+import { daysUntil, formatDate, tomorrowIso } from '../lib/plans';
 import {
   validateExamDate,
   validateHoursPerDay,
@@ -15,7 +15,7 @@ import TextField from '../components/TextField';
 import { usePageTitle } from '../lib/usePageTitle';
 
 const topicInputClass =
-  'block h-11 w-full min-w-0 rounded-sm border bg-surface px-3 text-base text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:border-border disabled:bg-sunken disabled:text-ink-muted md:h-10';
+  'block h-11 w-full min-w-0 rounded-sm border bg-surface px-3 text-base text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:border-border disabled:bg-sunken disabled:text-ink-muted md:h-10';
 
 const fieldValidators = {
   subject: validateSubject,
@@ -260,7 +260,7 @@ export default function CreatePlan() {
                 onBlur={handleFieldBlur}
                 error={activeErrors.subject}
                 helper="Keep it short, for example Biology or Algebra II."
-                placeholder="Biology"
+                placeholder="For example, FSc Physics"
                 required
               />
             </FormSection>
@@ -284,7 +284,7 @@ export default function CreatePlan() {
                     setTopicError('');
                   }}
                   onKeyDown={handleTopicKeyDown}
-                  placeholder="Cell structure"
+                  placeholder="For example, electric fields"
                   aria-invalid={topicError || activeErrors.topics ? 'true' : undefined}
                   aria-describedby={
                     topicError
@@ -326,7 +326,7 @@ export default function CreatePlan() {
                         type="button"
                         onClick={() => removeTopic(index)}
                         aria-label={`Remove ${topic}`}
-                        className="text-ink-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="text-ink-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                       >
                         Remove
                       </button>
@@ -354,7 +354,7 @@ export default function CreatePlan() {
                 onChange={handleExamDateChange}
                 onBlur={handleFieldBlur}
                 error={activeErrors.examDate}
-                helper="The schedule runs from today to the day before."
+                helper={examDate ? `Exam on ${formatDate(examDate)}. The schedule ends the day before.` : 'The schedule runs from today to the day before.'}
                 min={tomorrowIso()}
                 required
               />
@@ -489,7 +489,7 @@ export default function CreatePlan() {
             type="button"
             onClick={generatePlan}
             disabled={generating}
-            className="mt-2 text-sm font-semibold underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-2 text-sm font-semibold underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             Try again
           </button>

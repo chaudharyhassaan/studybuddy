@@ -9,10 +9,10 @@ const QUIZ_QUESTIONS = 5;
 const DECK_CARDS = 8;
 
 const retryLinkClass =
-  'mt-2 text-sm font-semibold underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  'mt-2 text-sm font-semibold underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 const closeLinkClass =
-  'shrink-0 text-sm text-ink-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  'shrink-0 text-sm text-ink-muted underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 
 function topicKey(topic) {
   return topic.toLowerCase();

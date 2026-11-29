@@ -31,7 +31,7 @@ const PROMPT_SUGGESTIONS = [
 ];
 
 const inputClass =
-  'block w-full min-w-0 rounded-sm border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:border-border disabled:bg-sunken disabled:text-ink-muted';
+  'block w-full min-w-0 rounded-sm border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted transition-colors duration-150 hover:border-ink-muted focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:border-border disabled:bg-sunken disabled:text-ink-muted';
 
 const dropZoneClass =
   'rounded-md border border-dashed px-5 py-8 text-center transition-colors duration-150';
@@ -76,7 +76,7 @@ function promptError(error) {
     return fields.prompt;
   }
 
-  return getErrorMessage(error, 'Could not summarize that document. Try again.');
+  return getErrorMessage(error, 'Could not summarise that document. Try again.');
 }
 
 export default function SummarizeDocument() {
@@ -92,7 +92,7 @@ export default function SummarizeDocument() {
   const [result, setResult] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  usePageTitle('Summarize document');
+  usePageTitle('Summarise document');
 
   useEffect(() => {
     if (result) {
@@ -158,7 +158,7 @@ export default function SummarizeDocument() {
     event.preventDefault();
 
     if (!file) {
-      setError('Choose a document to summarize.');
+      setError('Choose a document to summarise.');
       return;
     }
 
@@ -170,7 +170,7 @@ export default function SummarizeDocument() {
     }
 
     if (prompt.trim().length < 3) {
-      setError('Describe how to summarize the document.');
+      setError('Describe how to summarise the document.');
       promptRef.current?.focus();
       return;
     }
@@ -209,9 +209,9 @@ export default function SummarizeDocument() {
   return (
     <div className="mx-auto max-w-form">
       <p className="eyebrow">Documents</p>
-      <h1 className="mt-3 font-display text-h1 font-semibold text-ink">Summarize a document</h1>
+      <h1 className="mt-3 font-display text-h1 font-semibold text-ink">Summarise a document</h1>
       <p className="mt-2 text-sm text-ink-muted">
-        Upload one document, say how you want it summarized, and read the result here. The file is
+        Upload one document, say how you want it summarised, and read the result here. The file is
         read once for this request and is not saved to your account.
       </p>
 
@@ -278,7 +278,7 @@ export default function SummarizeDocument() {
           <div className="mt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <label htmlFor="summary-prompt" className="text-sm font-semibold text-ink">
-                How should it be summarized?
+                How should it be summarised?
               </label>
               <span className="text-xs tabular-nums text-ink-muted">
                 {prompt.length}/{MAX_PROMPT}
@@ -300,7 +300,7 @@ export default function SummarizeDocument() {
                   key={suggestion}
                   type="button"
                   onClick={() => applySuggestion(suggestion)}
-                  className="pressable inline-flex h-10 items-center rounded-sm border border-border-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="pressable inline-flex h-10 items-center rounded-sm border border-border-strong bg-surface px-3 text-xs font-semibold text-ink hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   {suggestion}
                 </button>
@@ -310,7 +310,7 @@ export default function SummarizeDocument() {
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <PrimaryButton type="submit" disabled={busy}>
-              {busy ? 'Summarizing' : result ? 'Summarize again' : 'Summarize'}
+              {busy ? 'Summarising' : result ? 'Summarise again' : 'Summarise'}
             </PrimaryButton>
             {busy ? (
               <p role="status" className="text-sm text-ink-muted">
@@ -355,7 +355,7 @@ export default function SummarizeDocument() {
 
           {result.truncated ? (
             <p className="mt-3 rounded-md border border-border border-l-2 border-l-warning bg-accent-soft px-4 py-3 text-sm text-ink">
-              This document was long, so only the first 16,000 characters were summarized.
+              This document was long, so only the first 16,000 characters were summarised.
             </p>
           ) : null}
 
@@ -378,7 +378,7 @@ export default function SummarizeDocument() {
           </div>
 
           <p className="mt-4 text-xs text-ink-muted">
-            Change the prompt above and choose Summarize again. The selected file stays in this page
+            Change the prompt above and choose Summarise again. The selected file stays in this page
             until you remove it or reload.
           </p>
         </section>

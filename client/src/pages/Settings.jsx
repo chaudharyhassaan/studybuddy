@@ -229,7 +229,7 @@ export default function Settings() {
           <button
             type="button"
             onClick={openDialog}
-            className="pressable mt-4 inline-flex h-11 items-center justify-center rounded-sm border border-error bg-transparent px-4 text-sm font-semibold text-error hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:h-10"
+            className="pressable mt-4 inline-flex h-11 items-center justify-center rounded-sm border border-error bg-transparent px-4 text-sm font-semibold text-error hover:bg-accent-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus md:h-10"
           >
             Delete account
           </button>

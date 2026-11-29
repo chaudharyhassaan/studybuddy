@@ -9,6 +9,7 @@ import {
 } from '../components/LandingPreviews';
 import QuizPlayer from '../components/QuizPlayer';
 import FlashcardViewer from '../components/FlashcardViewer';
+import HeroPhoto from '../components/HeroPhoto';
 import { exampleFlashcards, examplePlan, exampleQuiz } from '../lib/examplePlan';
 import { plural } from '../lib/plans';
 import { usePageTitle } from '../lib/usePageTitle';
@@ -48,23 +49,29 @@ export default function Landing() {
   return (
     <div>
       <section aria-labelledby="hero-heading" className="border-b border-border">
-        <div className="mx-auto grid max-w-content gap-12 px-4 py-14 md:px-6 md:py-20 lg:grid-cols-12 lg:items-start lg:gap-10 lg:px-10 lg:py-24">
-          <div className="min-w-0 lg:col-span-6 lg:pr-4">
-            <p className="eyebrow">Study schedule</p>
+        <div className="relative isolate flex h-[calc(100svh-67px)] min-h-[34rem] items-end">
+          <HeroPhoto />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent,rgb(0_0_0/70%))]" />
+          <div className="relative w-full px-4 pb-8 md:px-12 md:pb-12">
+            <p className="text-xs font-semibold">Study schedule</p>
             <h1
               id="hero-heading"
-              className="mt-5 font-display text-display font-semibold text-ink"
+              className="mt-3 max-w-[19ch] font-display text-display font-semibold text-ink"
             >
               Know what to study <span className="italic text-accent">each day</span> until the
               exam.
             </h1>
-            <p className="mt-6 max-w-[35rem] text-lg text-ink-muted">
+            <p className="mt-4 max-w-[42rem] text-base text-ink">
               Enter the subject, its topics, the exam date and the hours you can study each day. You
               get a daily schedule, with quizzes and flashcards for your topics.
             </p>
+          </div>
+        </div>
+        <div className="mx-auto grid max-w-content gap-12 px-4 py-14 md:px-6 lg:grid-cols-12 lg:gap-10 lg:px-10">
+          <div className="min-w-0 lg:col-span-6 lg:pr-4">
             <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <Link to={planHref} className={primaryButtonClass}>
-                Create your plan
+                Start planning, free
               </Link>
               <a href="#how-it-works" className={`${textLinkClass} text-sm font-semibold`}>
                 See how it works
@@ -100,7 +107,7 @@ export default function Landing() {
                   Example plan
                 </p>
                 <p className="text-xs text-ink-muted">
-                  Biology, {plural(topicCount, 'topic')}
+                  {examplePlan.subject}, {plural(topicCount, 'topic')}
                 </p>
               </div>
               <DashboardPreview plan={examplePlan} />
@@ -203,7 +210,7 @@ export default function Landing() {
                     Example
                   </p>
                 </div>
-                <p className="mt-3 text-xs text-ink-muted">Biology, {exampleQuiz.topic}</p>
+                <p className="mt-3 text-xs text-ink-muted">{examplePlan.subject}, {exampleQuiz.topic}</p>
                 <div className="mt-4">
                   <QuizPlayer questions={exampleQuiz.questions} autoFocus={false} />
                 </div>
@@ -216,7 +223,7 @@ export default function Landing() {
                     Example
                   </p>
                 </div>
-                <p className="mt-3 text-xs text-ink-muted">Biology, {exampleFlashcards.topic}</p>
+                <p className="mt-3 text-xs text-ink-muted">{examplePlan.subject}, {exampleFlashcards.topic}</p>
                 <div className="mt-4">
                   <FlashcardViewer cards={exampleFlashcards.cards} />
                 </div>
@@ -237,7 +244,7 @@ export default function Landing() {
             </p>
           </div>
           <Link to={planHref} className={`${primaryButtonClass} shrink-0`}>
-            Create your plan
+            Start planning, free
           </Link>
         </div>
       </section>

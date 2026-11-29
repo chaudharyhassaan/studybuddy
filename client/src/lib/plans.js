@@ -18,27 +18,28 @@ export function parseDateOnly(value) {
 }
 
 export function formatToday() {
-  return new Date().toLocaleDateString('en-GB', {
+  return new Date().toLocaleDateString('en-PK', {
     weekday: 'long',
     day: 'numeric',
     month: 'long',
     year: 'numeric',
+    timeZone: 'Asia/Karachi',
   });
 }
 
-export function formatDate(value, { weekday = false, year = false } = {}) {
+export function formatDate(value, { weekday = false } = {}) {
   const date = parseDateOnly(value);
 
   if (!date) {
     return 'Date not set';
   }
 
-  return date.toLocaleDateString('en-GB', {
+  return date.toLocaleDateString('en-PK', {
     ...(weekday ? { weekday: 'short' } : {}),
     day: 'numeric',
     month: 'short',
-    ...(year ? { year: 'numeric' } : {}),
-    timeZone: 'UTC',
+    year: 'numeric',
+    timeZone: 'Asia/Karachi',
   });
 }
 
@@ -76,7 +77,7 @@ export function countdownLabel(value) {
 }
 
 export function examLine(value) {
-  const date = formatDate(value, { year: true });
+  const date = formatDate(value);
   const days = daysUntil(value);
 
   if (days === null) {

@@ -32,7 +32,7 @@ import {
 } from '../lib/plans';
 
 const checkboxClass =
-  'mt-1 h-[18px] w-[18px] shrink-0 cursor-pointer rounded-xs accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60';
+  'mt-1 h-[18px] w-[18px] shrink-0 cursor-pointer rounded-xs accent-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60';
 
 function ChartTooltip({ active, payload }) {
   if (!active || !payload?.length) {
@@ -230,7 +230,7 @@ export default function PlanDetail() {
           <button
             type="button"
             onClick={handleRetry}
-            className="mt-2 text-sm font-semibold underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="mt-2 text-sm font-semibold underline decoration-border-strong underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             Try again
           </button>
@@ -260,7 +260,7 @@ export default function PlanDetail() {
           <p className="eyebrow">Plan</p>
           <h1 className="mt-3 font-display text-title font-semibold text-ink">{plan.subject}</h1>
           <p className="mt-2 text-sm text-ink-muted">
-            {countdownLabel(plan.examDate)}, {formatDate(plan.examDate, { year: true })}
+            {countdownLabel(plan.examDate)}, {formatDate(plan.examDate)}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             {plural(plan.topics.length, 'topic')}, {plural(plan.hoursPerDay, 'hour')} per day
@@ -269,7 +269,7 @@ export default function PlanDetail() {
         <button
           type="button"
           onClick={openDialog}
-          className="pressable inline-flex h-11 shrink-0 items-center self-start px-1 text-sm text-error underline decoration-border-strong underline-offset-2 hover:text-error-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="pressable inline-flex h-11 shrink-0 items-center self-start px-1 text-sm text-error underline decoration-border-strong underline-offset-2 hover:text-error-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
           Delete plan
         </button>
@@ -491,7 +491,7 @@ export default function PlanDetail() {
             </p>
             <p className="mt-2 text-xs text-ink-muted">
               {plan.examDate
-                ? `Exam on ${formatDate(plan.examDate, { year: true })}`
+                ? `Exam on ${formatDate(plan.examDate)}`
                 : 'No exam date set'}
             </p>
           </div>

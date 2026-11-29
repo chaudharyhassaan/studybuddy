@@ -138,8 +138,8 @@ export function SetupPreview({ plan }) {
           <input
             id="example-exam-date"
             name="example-exam-date"
-            type="date"
-            value={plan.examDate}
+            type="text"
+            value={formatDate(plan.examDate)}
             readOnly
             className={fieldClass}
           />

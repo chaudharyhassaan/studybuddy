@@ -3,7 +3,7 @@ import ProgressBar from './ProgressBar';
 import { secondaryButtonClass } from './PrimaryButton';
 
 const optionBase =
-  'flex w-full items-start gap-3 rounded-sm border px-4 py-3.5 text-left text-sm text-ink transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
+  'flex w-full items-start gap-3 rounded-sm border px-4 py-3.5 text-left text-sm text-ink transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus';
 const optionIdle = 'cursor-pointer border-border-strong bg-surface hover:bg-sunken';
 const optionAnswered = 'cursor-default';
 
