@@ -4,6 +4,14 @@ Status: draft 2, updated for the shipped tokens, brand mark and motion.
 Scope: light theme only, web, students aged 13 and up.
 Related: `AGENTS.md` (rules), `docs/tailwind-tokens.md` (tokens to paste into the client).
 
+## Localisation (Pakistan)
+
+- Use British English in interface copy and the README. Use “revise” for exam preparation, “practise” as a verb and “program” for software. Set the document language and all Intl formatters to `en-PK`. Use a Latin typeface that covers the punctuation in the copy. Keep the layout left to right.
+- Show dates in day-month-year order, such as “20 Nov 2026” or “Friday, 20 November 2026”. Use Asia/Karachi for clock times and the displayed calendar day. Show times in 12-hour form with am or pm.
+- Preserve UTC date keys, validation, task and streak buckets, and progress calculations. From midnight until 5 am PKT, Pakistan is one calendar day ahead of the UTC study day. Distinguish the displayed date from activity attributed to that study day.
+- Use familiar subjects and exam names in illustrative placeholders, such as Physics, Urdu, FSc or MDCAT. Examples imply no endorsement. Keep the existing Terms and Privacy content and avoid new jurisdictional claims.
+- Use “Start planning, free” for the landing action. If a money value is needed, format it as “Rs 1,500”. If a phone placeholder is needed, use “+92 3XX XXXXXXX”. Use A4 for print or paginated exports.
+
 ## 1. Design direction
 
 ### Paper and ink
